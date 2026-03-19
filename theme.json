@@ -1,0 +1,7 @@
+{
+    "name": "Apple Liquid Glass PiP",
+    "description": "苹果 visionOS 风格液态毛玻璃画中画。包含悬浮圆角控制栏与微光描边。",
+    "version": "1.0.0",
+    "author": "Your Name",
+    "type": "chrome"
+}

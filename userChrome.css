@@ -1,0 +1,116 @@
+/* 
+ * Zen Browser Mod via Cosine: Apple Liquid Glass PiP Window 
+ * 苹果 visionOS 级液态毛玻璃画中画 UI 改造
+ */
+
+/* =========================================================
+   第一部分：改造画中画“独立弹出窗口”内部的控制栏
+   ========================================================= */
+@-moz-document url("chrome://global/content/pictureinpicture/player.xhtml") {
+    
+    /* 1. 隐藏火狐原生死板的黑色渐变底部遮罩 */
+    .controls-background {
+        display: none !important;
+    }
+
+    /* 2. 底部控制栏：重塑为液态玻璃悬浮胶囊 (Dynamic Pill) */
+    #controls-container, .controls {
+        position: absolute !important;
+        bottom: 20px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        
+        /* 胶囊自适应宽度，不再占满全屏 */
+        width: max-content !important;
+        padding: 8px 20px !important;
+        
+        /* 🍎 核心：Apple 级液态毛玻璃材质 */
+        background: rgba(30, 30, 30, 0.35) !important; /* 通透的深色底 */
+        backdrop-filter: blur(25px) saturate(200%) !important; 
+        -webkit-backdrop-filter: blur(25px) saturate(200%) !important;
+        
+        border-radius: 40px !important; /* 极致圆角胶囊 */
+        
+        /* 🍎 边缘高光反射（玻璃质感的核心） */
+        border: 1px solid rgba(255, 255, 255, 0.15) !important;
+        box-shadow: 
+            0 15px 35px rgba(0, 0, 0, 0.4),          /* 底层深沉阴影产生悬浮感 */
+            inset 0 1px 0 rgba(255, 255, 255, 0.2) !important; /* 顶部内发光反射 */
+            
+        display: flex !important;
+        gap: 12px !important;
+        justify-content: center !important;
+        align-items: center !important;
+        
+        transition: opacity 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.3s ease !important;
+    }
+
+    /* 控制栏隐藏时的优雅退场动画 (鼠标移开时) */
+    body[hovering="false"] .controls {
+        opacity: 0 !important;
+        transform: translate(-50%, 15px) scale(0.95) !important; /* 向下坠落并缩小 */
+    }
+
+    /* 3. 内部按钮交互：圆润反光与苹果呼吸感 */
+    .control-button {
+        border-radius: 50% !important;
+        background: transparent !important;
+        transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+    }
+    
+    .control-button:hover {
+        background: rgba(255, 255, 255, 0.15) !important; /* 悬停时微微提亮 */
+        transform: scale(1.1) !important; /* 轻微呼吸放大 */
+    }
+
+    .control-button:active {
+        background: rgba(255, 255, 255, 0.25) !important;
+        transform: scale(0.95) !important; /* 按下时 Q 弹的下陷感 */
+    }
+
+    /* 图标增加微小阴影，在毛玻璃上更加立体 */
+    .control-icon {
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5)) !important;
+    }
+}
+
+/* =========================================================
+   第二部分：改造网页上视频的“画中画触发按钮” (悬停时出现的蓝色方块)
+   ========================================================= */
+
+.pictureInPictureToggleButton {
+    /* 核心：液态毛玻璃材质 */
+    background: rgba(30, 30, 30, 0.35) !important; 
+    backdrop-filter: blur(15px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(15px) saturate(180%) !important;
+    
+    /* 🍎 苹果级圆角与边缘高光 */
+    border-radius: 20px !important; /* 从方块变成圆润的胶囊 */
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    
+    /* 悬浮阴影 + 顶部内发光反射 */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+    
+    /* 颜色修正与位置优化 */
+    color: white !important;
+    padding: 8px 16px !important;
+    right: 20px !important; 
+    top: 50% !important;    
+    transform: translateY(-50%) !important;
+    
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+
+/* 触发按钮悬停时的科幻交互 */
+.pictureInPictureToggleButton:hover {
+    background: rgba(60, 60, 60, 0.5) !important;
+    /* 悬停时微微上浮并放大阴影 */
+    transform: translateY(-50%) scale(1.05) !important;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+}
+
+/* 按下时的回弹反馈 */
+.pictureInPictureToggleButton:active {
+    transform: translateY(-50%) scale(0.95) !important;
+    background: rgba(80, 80, 80, 0.6) !important;
+}
