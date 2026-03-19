@@ -1,114 +1,129 @@
 /* 
- * Zen Browser Mod via Cosine: Gemini Aura PiP Window
- * 风格：Google Gemini 深邃暗色调 + 动态呼吸光晕
+ * Zen Browser Mod via Cosine: Gemini Aura PiP (Perfect Edition)
+ * 真正的 Firefox/Zen 独立画中画底层改造
  */
 
-/* =========================================================
-   第一部分：画中画“独立弹出窗口”内部控制栏 (Gemini Pill)
-   ========================================================= */
 @-moz-document url("chrome://global/content/pictureinpicture/player.xhtml") {
     
-    /* 1. 隐藏原生黑色遮罩 */
+    /* =========================================
+       1. 彻底干掉原版的黑色渐变遮罩
+       ========================================= */
     .controls-background {
-        display: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
     }
 
-    /* 2. Gemini 能量胶囊控制栏 */
-    #controls-container, .controls {
-        position: absolute !important;
-        bottom: 20px !important;
-        left: 50% !important;
-        transform: translateX(-50%) !important;
+    /* =========================================
+       2. 底部控制台：Gemini 悬浮能量胶囊
+       ========================================= */
+    #bottom-controls {
+        /* 脱离底部死角，形成悬浮胶囊 */
+        margin: 0 16px 16px 16px !important;
+        width: calc(100% - 32px) !important;
+        padding: 6px 16px !important;
+        box-sizing: border-box !important;
         
-        width: max-content !important;
-        padding: 10px 24px !important;
-        
-        /* 🌌 核心：Gemini 深邃背景色 (#131314 是 Gemini 官方暗色) */
+        /* 🌌 Gemini 深邃暗物质材质 (#131314) */
         background: #131314 !important;
-        border-radius: 30px !important;
-        
-        /* 细腻的高光描边，体现材质的精密感 */
+        border-radius: 24px !important;
         border: 1px solid rgba(255, 255, 255, 0.08) !important;
         
-        /* 🌟 Gemini AI 呼吸光晕动画引擎 */
+        /* 🌟 动态 AI 呼吸光环 */
         animation: gemini-pip-aura 4s infinite alternate ease-in-out !important;
-            
-        display: flex !important;
-        gap: 16px !important;
-        align-items: center !important;
-        
-        transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
     }
 
-    /* 隐藏时的退场动画 */
-    body[hovering="false"] .controls {
-        opacity: 0 !important;
-        transform: translate(-50%, 15px) scale(0.95) !important;
+    /* =========================================
+       3. 进度条 (Scrubber)：原生组件强行破解
+       ========================================= */
+    
+    /* 破解已播放进度条：注入 Gemini 流体渐变 */
+    #scrubber::-moz-range-progress {
+        background: linear-gradient(90deg, #4285F4, #9B72CB, #D96570, #9B72CB, #4285F4) !important;
+        background-size: 200% 100% !important;
+        animation: gemini-shimmer 2s infinite linear !important;
+        border-radius: 4px !important;
+        height: 4px !important;
     }
 
-    /* 3. 播放按钮：发光交互 */
+    /* 破解未播放轨道：微弱的白光 */
+    #scrubber::-moz-range-track {
+        background: rgba(255, 255, 255, 0.15) !important;
+        border-radius: 4px !important;
+        height: 4px !important;
+    }
+
+    /* ☄️ 破解拖拽滑块：白热化发光彗星 */
+    #scrubber::-moz-range-thumb {
+        background-color: #ffffff !important;
+        border: none !important;
+        width: 14px !important;
+        height: 14px !important;
+        border-radius: 50% !important;
+        box-shadow: 0 0 10px #ffffff, 0 0 15px #D96570, 0 0 25px #9B72CB !important;
+        transform: scale(1.1) !important;
+        transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+    }
+
+    #scrubber:hover::-moz-range-thumb {
+        transform: scale(1.6) !important;
+        box-shadow: 0 0 15px #ffffff, 0 0 25px #D96570, 0 0 40px #9B72CB !important;
+    }
+
+    /* =========================================
+       4. 音量条：同步改造
+       ========================================= */
+    .volume-slider::-moz-range-progress {
+        background: linear-gradient(90deg, #4285F4, #9B72CB) !important;
+        height: 4px !important;
+        border-radius: 2px !important;
+    }
+    .volume-slider::-moz-range-thumb {
+        background: #fff !important;
+        border: none !important;
+        box-shadow: 0 0 10px #9B72CB !important;
+    }
+
+    /* =========================================
+       5. 按钮悬停交互：点阵发光
+       ========================================= */
     .control-button {
         border-radius: 50% !important;
-        background: rgba(255, 255, 255, 0.05) !important; /* 平时微微发亮 */
-        transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+        transition: all 0.2s ease !important;
     }
-    
     .control-button:hover {
-        background: rgba(255, 255, 255, 0.15) !important;
-        transform: scale(1.1) !important;
-        /* 悬停时按钮爆发出紫色的点状光晕 */
+        background-color: rgba(255, 255, 255, 0.1) !important;
         box-shadow: 0 0 12px rgba(155, 114, 203, 0.6) !important;
+        transform: scale(1.15) !important;
     }
 
-    .control-button:active {
-        transform: scale(0.9) !important;
-        box-shadow: 0 0 4px rgba(155, 114, 203, 0.8) !important;
+    /* =========================================
+       6. 顶部按钮 (左上返回网页 / 右上关闭)
+       ========================================= */
+    #player-button-container, .close-button {
+        background: #131314 !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 50% !important;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.5) !important;
+        margin: 12px !important;
+        transition: all 0.2s ease !important;
+    }
+    
+    #player-button-container:hover, .close-button:hover {
+        box-shadow: 0 0 15px rgba(155, 114, 203, 0.6) !important;
+        transform: scale(1.1) !important;
     }
 
-    /* 💡 Gemini 专属能量呼吸动画 (蓝 -> 紫 -> 粉 -> 蓝) */
+    /* =========================================
+       动画关键帧引擎
+       ========================================= */
     @keyframes gemini-pip-aura {
-        0%   { box-shadow: 0 10px 25px rgba(0,0,0,0.8), 0 0 15px rgba(66, 133, 244, 0.4); }
-        50%  { box-shadow: 0 10px 25px rgba(0,0,0,0.8), 0 0 25px rgba(217, 101, 112, 0.5); }
-        100% { box-shadow: 0 10px 25px rgba(0,0,0,0.8), 0 0 15px rgba(155, 114, 203, 0.4); }
+        0%   { box-shadow: 0 10px 25px rgba(0,0,0,0.8), 0 0 10px rgba(66, 133, 244, 0.3); }
+        50%  { box-shadow: 0 10px 25px rgba(0,0,0,0.8), 0 0 20px rgba(217, 101, 112, 0.4); }
+        100% { box-shadow: 0 10px 25px rgba(0,0,0,0.8), 0 0 10px rgba(155, 114, 203, 0.3); }
     }
-}
 
-/* =========================================================
-   第二部分：网页上的“画中画触发按钮” (Gemini 流光实体按键)
-   ========================================================= */
-
-.pictureInPictureToggleButton {
-    /* 直接上 Gemini 标志性的流光渐变背景 */
-    background: linear-gradient(90deg, #4285F4, #9B72CB, #D96570, #9B72CB, #4285F4) !important;
-    background-size: 200% 100% !important;
-    animation: gemini-btn-shimmer 3s infinite linear !important;
-    
-    border-radius: 24px !important;
-    border: none !important;
-    
-    /* 强烈的底部发光，充满高级感 */
-    box-shadow: 0 4px 15px rgba(155, 114, 203, 0.5) !important;
-    
-    color: white !important;
-    padding: 8px 16px !important;
-    right: 20px !important; 
-    top: 50% !important;    
-    transform: translateY(-50%) !important;
-    
-    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
-}
-
-/* 悬停时不仅放大，还会爆发高亮光晕 */
-.pictureInPictureToggleButton:hover {
-    transform: translateY(-50%) scale(1.08) !important;
-    box-shadow: 0 8px 25px rgba(66, 133, 244, 0.6), 0 0 15px rgba(217, 101, 112, 0.5) !important;
-}
-
-.pictureInPictureToggleButton:active {
-    transform: translateY(-50%) scale(0.95) !important;
-}
-
-@keyframes gemini-btn-shimmer {
-    0%   { background-position: 200% 0; }
-    100% { background-position: 0 0; }
+    @keyframes gemini-shimmer {
+        0%   { background-position: 200% 0; }
+        100% { background-position: 0 0; }
+    }
 }
